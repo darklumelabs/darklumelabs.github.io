@@ -1,0 +1,57 @@
+/* ==========================================================
+   Theme: LumeTrack colours across the whole site.
+   Warm amber / orange / gold on warm black, with LumeTrack green for "live" and success.
+   Loaded last (see main.jsx). Empty this file to go back to the violet/blue/cyan look.
+   ========================================================== */
+:root {
+  --lt-deep: #e2701f;   /* deep orange */
+  --lt-orange: #e8892f; /* orange */
+  --lt-amber: #f0b44a;  /* amber */
+  --lt-gold: #ffcf5c;   /* gold */
+  --lt-green: #4ef0a0;  /* live / success */
+  --lt-black: #0b0a08;  /* warm black */
+
+  /* Remap the brand tokens every page already uses */
+  --violet: var(--lt-deep);
+  --blue: var(--lt-orange);
+  --cyan: var(--lt-gold);
+  --grad: linear-gradient(135deg, #e2701f 0%, #e8892f 50%, #ffcf5c 100%);
+  --grad-soft: linear-gradient(135deg, #e2701f33, #e8892f26 50%, #ffcf5c26);
+  --panel-ink: var(--lt-black);
+  --star: var(--lt-gold);
+}
+
+/* ---------- Global accents ---------- */
+:focus-visible { outline-color: var(--lt-amber); }
+.bg-fx i:nth-child(2) { background: var(--lt-deep); }
+.route-bar { box-shadow: 0 0 12px #e8892faa; }
+.live-dot { background: var(--lt-green); box-shadow: 0 0 0 0 #4ef0a099; }
+.aud, .br-side span.on { color: #f3d39a; }
+.br-side span.on { background: #f3d39a; }
+.impact-card strong { background: linear-gradient(180deg, #fff, #f3d39a); -webkit-background-clip: text; background-clip: text; }
+.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--lt-amber); box-shadow: 0 0 0 3px #e8892f40; }
+.wa-top { background: linear-gradient(135deg, #5a2a0c, #8a4513 55%, #b8741f); }
+.wa-chip { color: #f3d39a; }
+
+/* ---------- Panels that had purple glows ---------- */
+.demo { background: radial-gradient(90% 80% at 50% 0%, #e2701f33, transparent 70%), radial-gradient(70% 60% at 100% 100%, #ffcf5c22, transparent 70%), var(--lt-black); }
+.bars span { background: linear-gradient(180deg, #ffcf5c, #e8892f 55%, #e2701f); }
+.bars span.hot { box-shadow: 0 0 18px #ffcf5c99; }
+.items li.tap { background: #e2701f33; border-color: #f0b44a80; }
+.v-art.a1 svg { filter: drop-shadow(0 0 24px #e8892f); }
+.v-art.a2 { background: radial-gradient(circle at 50% 60%, #e2701f55, #0b0a08 70%); }
+.cta-box { background: radial-gradient(60% 120% at 50% 120%, #e2701f8c, transparent 70%), radial-gradient(40% 80% at 100% 0%, #ffcf5c33, transparent 70%), var(--lt-black); }
+.holo .ring { border-color: #ffcf5c80; box-shadow: 0 0 22px #e8892f55, inset 0 0 22px #e8892f33; }
+.holo .holo-logo { filter: drop-shadow(0 0 30px #e2701faa) drop-shadow(0 0 60px #ffcf5c55); }
+.pcard:hover, .proj-car .car-track > .card:hover { box-shadow: 0 30px 60px -30px #e2701f99, 0 0 0 1px #ffcf5c40; }
+.pin-card:hover, .af-card:hover { border-color: #f0b44a80; background: linear-gradient(135deg, #e2701f14, #ffcf5c0a); }
+.af-card:hover { box-shadow: 0 18px 40px -18px #e8892f66; }
+
+/* ---------- Home hero ---------- */
+.hero-bg { background: radial-gradient(ellipse 80% 70% at 60% 40%, #2a1608 0%, #140c05 50%, #050403 100%); }
+.hero-shade { background: linear-gradient(90deg, #0b0a08cc 0%, #0b0a0855 50%, transparent 100%), linear-gradient(180deg, transparent 70%, #000 100%); }
+.hero-stars { filter: sepia(1) saturate(3) hue-rotate(-12deg); }
+.hc-line { stroke: var(--lt-orange); filter: drop-shadow(0 0 8px #ffcf5c); }
+
+/* Robot: one hue shift turns its cyan glow + all cyan/purple effects into LumeTrack amber/green. */
+.hero-robot { filter: hue-rotate(-150deg) saturate(1.1); }

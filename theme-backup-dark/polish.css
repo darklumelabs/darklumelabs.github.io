@@ -1,0 +1,90 @@
+/* ==========================================================
+   Polish layer: calmer, more professional look. Loaded last.
+   Less neon and glow, solid colours instead of gradient text,
+   softer shadows, slower and smoother motion.
+   ========================================================== */
+:root {
+  --ease: cubic-bezier(.25, .8, .25, 1);
+  --card-bg: #ffffff08;
+  --card-line: #ffffff1a;
+  --shadow-soft: 0 18px 40px -24px #000c;
+}
+
+/* Quiet background: no drifting colour blobs */
+.bg-fx i { opacity: .05; animation: none; }
+
+/* Smoother scroll reveal: shorter, gentler movement */
+.reveal.in { animation: reveal-soft .9s var(--ease) var(--d, 0ms) backwards; }
+@keyframes reveal-soft { from { opacity: 0; transform: translateY(14px); } }
+
+/* Gradient text becomes plain, readable white */
+.lt-word, .lt-stats strong, .impact-card strong, .lt-feat .n, .sv-big, .lt-float-big {
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: #fff !important; -webkit-text-fill-color: #fff;
+}
+.lt-feat .n { color: #f3c06b !important; -webkit-text-fill-color: #f3c06b; }
+
+/* Remove decorative glows and floating gimmicks */
+.lt-glow, .lt-float { display: none !important; }
+.lt-hero-vis { margin-bottom: 0 !important; }
+
+/* Softer panels instead of glowing ones */
+.card, .impact-card, .lt-col, .lt-win, .cc, .sa-scr, .su-dev, .al-card, .lt-feat, .mx-li, .mx-chk, .cc-kpis div, .s-tiles div {
+  box-shadow: var(--shadow-soft) !important;
+}
+.lt-win, .cc, .sa-scr { border-color: var(--card-line) !important; }
+.sa-ph.mid .sa-scr { box-shadow: var(--shadow-soft) !important; border-color: #ffffff30 !important; }
+.su-dev.on { box-shadow: var(--shadow-soft) !important; }
+.al-card, .al-card.sos { box-shadow: var(--shadow-soft) !important; }
+.lt-steps .n, .lt-steps button.on .n, .su-dev.on .su-ic { box-shadow: none !important; }
+.cc-land { filter: none !important; }
+.cc-kpis .bad { box-shadow: none !important; }
+
+/* Solid brand colour for active states instead of rainbow gradients */
+.mt-tabs button.on { background: #1b1f4a !important; border: 1px solid #5b6bff !important; box-shadow: none !important; }
+.lt-steps button.on .n, .su-dev.on .su-ic, .sa-btn, .sa-cal i.sel, .ph-btn.ok { background: #e2701f !important; }
+.btn-primary { box-shadow: none; }
+
+/* Calmer pulsing: only the important alerts keep a pulse */
+.fd-spin, .rd-ripple, .fc-ring, .ph-fence, .sa-ring { animation-duration: 3.4s; }
+
+/* Smoother hover transitions everywhere */
+.card, .btn, .impact-card, .lt-steps button, .mt-tabs button, .client-name { transition-duration: .35s; transition-timing-function: var(--ease); }
+.card:hover, .impact-card:hover { transform: translateY(-3px); }
+
+/* Ribbons: slower, calmer scrolling */
+.rb-track { animation-duration: 70s; }
+.rb-tape.b .rb-track { animation-duration: 84s; }
+.rb-tape.a { box-shadow: none; }
+
+/* ===== Crossed ribbons, like the reference: cross at the left, open out to the right ===== */
+.clients { margin-top: 0 !important; padding: 8px 0 24px; }
+.rb { height: clamp(210px, 21vw, 300px); }
+.rb-tape { left: -3%; width: 106%; top: 50%; transform-origin: 0 50%; padding: clamp(14px, 1.6vw, 22px) 0; }
+.rb-tape.a { z-index: 2; transform: translateY(-50%) rotate(-4deg); }
+.rb-tape.b { z-index: 1; transform: translateY(-50%) rotate(3.6deg); background: #131c30; border: 0; }
+.rb-row span { font-size: clamp(17px, 2.1vw, 30px); letter-spacing: .06em; }
+.rb-tape.a span { text-shadow: none; }
+@media (max-width: 767px) { .rb { height: 170px; } .rb-tape.a { transform: translateY(-50%) rotate(-5deg); } .rb-tape.b { transform: translateY(-50%) rotate(4.5deg); } }
+.rb { height: clamp(240px, 24vw, 330px); }
+.rb-tape { transform-origin: 50% 50%; left: -6%; width: 112%; }
+.rb-tape.a { transform: translateY(-82%) rotate(-3.5deg); }
+.rb-tape.b { transform: translateY(-14%) rotate(3deg); }
+@media (max-width: 767px) { .rb { height: 200px; } .rb-tape.a { transform: translateY(-80%) rotate(-4deg); } .rb-tape.b { transform: translateY(-16%) rotate(3.5deg); } }
+
+/* ===== "In Numbers": clean, no gauge ===== */
+.nums { display: grid; gap: 48px; }
+.nums-head { max-width: 640px; }
+.nums-head .muted { margin-top: 14px; font-size: 18px; }
+.nums-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--card-line); }
+.num { padding: 34px 28px 8px 0; margin-right: 28px; border-right: 1px solid var(--card-line); }
+.num:last-child { border-right: 0; margin-right: 0; }
+.num strong { display: block; font-size: clamp(54px, 6.4vw, 92px); font-weight: 500; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+.num > span { display: block; margin-top: 14px; max-width: 220px; color: var(--muted); font-size: 16px; line-height: 1.45; }
+@media (max-width: 900px) { .nums-grid { grid-template-columns: repeat(2, 1fr); } .num { padding: 28px 16px 24px 0; margin-right: 16px; border-bottom: 1px solid var(--card-line); } .num:nth-child(2n) { border-right: 0; margin-right: 0; } }
+
+/* Promise numbers: words, so slightly smaller; "Why work with us" cards */
+.impact-card strong { font-size: clamp(34px, 3.4vw, 48px) !important; white-space: nowrap; }
+.impact-card.why { padding-top: 30px; }
+.impact-card.why h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+.impact-card.why p { margin-top: 0; }

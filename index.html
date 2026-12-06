@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Darklume Labs – HR &amp; handwriting assignments, campus IT projects, research &amp; thesis writing, FYP support, AI, ML, IoT, app &amp; web development, DCN networking, CC cloud computing &amp; DevOps projects. SLIIT, Moratuwa, NSBM, IIT. WhatsApp +94 70 740 8764." />
+    <meta name="theme-color" content="#050816" />
+    <meta name="robots" content="index, follow" />
+    <!-- Link previews (WhatsApp, Facebook, LinkedIn, X). Absolute URLs are added at build time when SITE_URL is set (see vite.config.js). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Darklume Labs" />
+    <meta property="og:title" content="Darklume Labs – Academic & Tech Solutions" />
+    <meta property="og:description" content="HR, business and handwriting assignments, campus IT projects, research and final year projects, plus AI, IoT, app, web, networking and DevOps. Built properly and delivered to the date we agree." />
+    <meta property="og:image" content="/media/og-image.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:locale" content="en_LK" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Darklume Labs – Academic & Tech Solutions" />
+    <meta name="twitter:description" content="Assignments, campus IT projects, research and FYPs, plus AI, IoT, app, web and DevOps solutions." />
+    <meta name="twitter:image" content="/media/og-image.jpg" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Darklume Labs",
+      "description": "Academic and tech solutions: assignments, campus IT projects, research and final year projects, plus AI, IoT, app, web, networking and DevOps development.",
+      "url": "",
+      "logo": "/logo.png",
+      "email": "darklumelabs@gmail.com",
+      "telephone": "+94 70 740 8764",
+      "address": { "@type": "PostalAddress", "addressCountry": "LK" },
+      "areaServed": "LK",
+      "openingHours": "Mo-Fr 09:00-17:00",
+      "sameAs": ["https://www.facebook.com/profile.php?id=61580219617137"]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Tab icon: the real Darklume Labs mark, rendered from public/logo.png.
+         No SVG here on purpose. The old favicon.svg was a different, simplified
+         drawing (two plain crescents), and because browsers prefer an SVG icon it
+         would override these PNGs and put the wrong mark back in the tab. -->
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/robot.jpg" as="image" />
+    <link rel="preload" href="/media/darklume.jpg" as="image" />
+    <title>Darklume Labs – Academic & Tech Solutions</title>
+    <!-- Preloader styles are inline so the loader paints before the JS bundle arrives.
+         App.jsx (usePreloader) fades it out once the page, fonts and hero image are ready. -->
+    <style>
+      html, body { background: #000; }
+      #preloader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #000; color: #fff;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .7s cubic-bezier(.22,1,.36,1), visibility .7s; }
+      #preloader::before { content: ""; position: absolute; width: 520px; height: 520px; max-width: 90vw; max-height: 90vw; border-radius: 50%;
+        background: radial-gradient(circle, #4a5cff2e, #b44dff14 45%, transparent 70%); filter: blur(30px); animation: pl-breathe 3.2s ease-in-out infinite; }
+      .pl-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .5s; }
+      .pl-mark { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+      .pl-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: pl-spin 1.6s linear infinite; }
+      .pl-mark .pl-track { fill: none; stroke: #ffffff14; stroke-width: 2; }
+      .pl-mark .pl-arc { fill: none; stroke: url(#plg); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 70 232; }
+      .pl-mark img { width: 52px; height: 52px; border-radius: 50%; opacity: 0; animation: pl-in .8s cubic-bezier(.22,1,.36,1) .1s forwards, pl-pulse 2.4s ease-in-out 1s infinite; }
+      .pl-word { display: flex; align-items: baseline; gap: 2px; font-size: 15px; font-weight: 600; letter-spacing: .32em; opacity: 0; animation: pl-in .8s cubic-bezier(.22,1,.36,1) .25s forwards; }
+      .pl-word b { font-weight: 600; background: linear-gradient(135deg, #b44dff, #4a5cff 52%, #2fd8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .pl-word small { margin-left: 10px; font-size: 10px; letter-spacing: .34em; color: #ffffff80; font-weight: 500; }
+      .pl-bar { width: 160px; height: 2px; border-radius: 2px; background: #ffffff14; overflow: hidden; opacity: 0; animation: pl-in .6s ease .4s forwards; }
+      .pl-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #b44dff, #4a5cff, #2fd8ff);
+        transform-origin: left; transform: scaleX(.04); animation: pl-load 2.4s cubic-bezier(.1,.6,.2,1) .4s forwards; }
+      #preloader.done .pl-bar i { transform: scaleX(1); animation: none; transition: transform .35s ease; }
+      #preloader.out { opacity: 0; visibility: hidden; }
+      #preloader.out .pl-stage { transform: scale(.94) translateY(-8px); opacity: 0; }
+      @keyframes pl-spin { to { transform: rotate(360deg); } }
+      @keyframes pl-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @keyframes pl-pulse { 50% { filter: drop-shadow(0 0 16px #8a6bffaa); } }
+      @keyframes pl-load { to { transform: scaleX(.86); } }
+      @keyframes pl-breathe { 50% { transform: scale(1.1); opacity: .7; } }
+      @media (prefers-reduced-motion: reduce) { #preloader *, #preloader::before { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    </style>
+    <noscript><style>#preloader { display: none; } html.is-loading #root * { animation-play-state: running !important; }</style></noscript>
+  </head>
+  <body>
+    <div id="preloader" role="status" aria-label="Loading Darklume Labs">
+      <div class="pl-stage">
+        <div class="pl-mark">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="plg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b44dff" /><stop offset=".5" stop-color="#4a5cff" /><stop offset="1" stop-color="#2fd8ff" />
+              </linearGradient>
+            </defs>
+            <circle class="pl-track" cx="50" cy="50" r="48" />
+            <circle class="pl-arc" cx="50" cy="50" r="48" />
+          </svg>
+          <img src="/logo.png" alt="" />
+        </div>
+        <div class="pl-word">DARK<b>LUME</b><small>LABS</small></div>
+        <div class="pl-bar"><i></i></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+Cover photos from Unsplash (Unsplash License: free for commercial use, attribution not required).
+Replace any of these by saving a new .jpg with the same name.
+
+blog/website-web-app-or-mobile-app.jpg       https://unsplash.com/photos/pPbz6dFruuo
+blog/ai-assistant-first-project.jpg          https://unsplash.com/photos/fdGTi4IcaJc
+blog/what-happens-after-launch.jpg           https://unsplash.com/photos/iZe21DzHnUg
+research/evaluating-ai-chatbots-before-launch.jpg  https://unsplash.com/photos/S-YM-CY8X8A
+research/offline-first-mobile-sync.jpg       https://unsplash.com/photos/caqtCJyuBVM
+
+Project images (projects/lumetrack-*.jpg) are frames from our own LumeTrack videos (public/lumetrack.mp4, public/media/face-terminal.mp4).
+
+Project covers added 2026-12-04 (Unsplash License, free for commercial use):
+projects/whatsapp-ai-assistant.jpg          https://unsplash.com/photos/CaRba5ZXJTQ
+projects/restaurant-ordering-app.jpg        https://unsplash.com/photos/nwRnrDwCoO8
+projects/retail-inventory-dashboard.jpg     https://unsplash.com/photos/bXgiCqLqZaA
+projects/invoice-automation.jpg             https://unsplash.com/photos/WTgGFO_gGW8
+
+Project covers taken from our own footage (no third-party licence):
+projects/campus-network-design-dcn.jpg            frame from media/networking-projects.mp4
+projects/organisational-behaviour-assignment.jpg  frame from media/hr-assignments.mp4
+
+NOTE: do not use Unsplash+ photos. That is a paid tier, not the free Unsplash License.
+
+Project covers added 2026-12-04, second batch (Unsplash License, free for commercial use):
+projects/research-thesis-support.jpg      https://unsplash.com/photos/07d1RdYYRjM
+projects/smart-agriculture-fyp.jpg        https://unsplash.com/photos/ySQXoZLAsmc  (misty tea hills; replaced BK60xtT4XrA then jAt6cN6zl8M)
+projects/clinic-booking-platform.jpg      https://unsplash.com/photos/MJmsLpeHPfg
+projects/field-inspection-app.jpg         https://unsplash.com/photos/tEepjQhromE
+
+More covers from our own footage:
+research/handwriting-recognition-attendance-registers.jpg  frame from media/paper-register-ai.mp4
+projects/lumetrack-handwriting-recognition-study.jpg       frame from media/paper-register-ai.mp4
+
+bg-ink.mp4 / bg-ink-2.mp4  (own footage, generated to brief, Dec 2026)
+  Source: anyway.mp4 -> unused-assets/anyway-source.mp4. Violet and cyan ink in
+  near-black. No watermark, no text. The source was letterboxed (604px of picture
+  at y=58) and does not loop, so both files are cropped and ping-ponged.
+  bg-ink.mp4   17s  - ink blooms in from the RIGHT. Services, About, Team, Contact.
+  bg-ink-2.mp4 23s  - same ink receding then returning, 1.35x slower and cooler.
+                      Blog, Research, Events, so the two halves of the site differ.
+  Do NOT mirror these: the PageHero scrim is 95% opaque at the left edge, so the
+  ink must sit right of centre or it disappears under the title.
+
+ai-head.png  (supplied by Darklume Labs, Dec 2026 - owner confirms rights)
+  Stylised head with a neural-network graph. Arrived blue (#1a4ed8 - #3b9ae1),
+  which clashed with the violet/cyan palette, so it was recoloured by mixing the
+  blue channel into red (colorchannelmixer rr=.98:rb=.44:gg=.86) rather than a
+  hue rotate: the hue filter is YUV-only and would have flattened the alpha.
+  Resized 2430px -> 900px wide. Used on the AI Solutions and ML & Deep Learning
+  service pages, beside the intro paragraph. Decorative: alt="" + aria-hidden.
