@@ -60,6 +60,38 @@ function seo() {
         const urls = [...new Set(pages())].map(p => `  <url><loc>${SITE_URL}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')
         fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
       }
+
+      /* A real file for every route.
+
+         Static hosts with no rewrite rules (GitHub Pages) fall back to 404.html
+         for /lumetrack/ and the like. That renders the app fine, because the
+         router reads the URL, but the server still answers HTTP 404 - and a
+         search engine will not index a 404. Writing a copy of index.html at
+         each route makes every page answer 200.
+
+         Each copy also gets its own canonical and og:url, so they are not all
+         claiming to be the home page. Hosts that DO rewrite (Vercel, Netlify)
+         never reach these files, so this is harmless there. */
+      const indexFile = path.join(out, 'index.html')
+      if (fs.existsSync(indexFile)) {
+        const indexHtml = fs.readFileSync(indexFile, 'utf8')
+        let written = 0
+        for (const route of new Set(pages())) {
+          if (route === '/') continue
+          let html = indexHtml
+          if (SITE_URL) {
+            html = html
+              .split(`href="${SITE_URL}/"`).join(`href="${SITE_URL}${route}"`)
+              .split(`content="${SITE_URL}/"`).join(`content="${SITE_URL}${route}"`)
+          }
+          const dir = path.join(out, route)
+          fs.mkdirSync(dir, { recursive: true })
+          fs.writeFileSync(path.join(dir, 'index.html'), html)
+          written++
+        }
+        fs.copyFileSync(indexFile, path.join(out, '404.html'))
+        console.log(`  darklume-seo: ${written} route pages + 404.html`)
+      }
     },
   }
 }

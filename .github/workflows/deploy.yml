@@ -39,10 +39,9 @@ jobs:
         env:
           SITE_URL: https://darklumelabs.github.io
 
-      # Pages has no rewrite rules, so a deep link like /services/ai-solutions/
-      # would 404. Serving index.html as the 404 page hands those URLs to the
-      # client-side router instead.
-      - run: cp dist/index.html dist/404.html
+      # The build itself now writes a real index.html for every route plus a
+      # 404.html fallback (see the darklume-seo plugin in vite.config.js), so
+      # deep links answer 200 instead of 404.
 
       - uses: actions/upload-pages-artifact@v3
         with:
