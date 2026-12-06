@@ -567,7 +567,13 @@ html.is-loading #root * { animation-play-state: paused !important; }
   .plat-block { gap: 48px; }
 }
 
-@media (max-width: 960px) {
+/* The nav switches to the burger at 1100px, NOT at the 960px the rest of the
+   layout uses. There are too many top-level links to fit beside the Contact
+   button below about 1080px: between 961 and 1080 the button was pushed up to
+   48px past the right edge, which gave every page a sideways scroll on a
+   1024px laptop and on an iPad held sideways. The page layout still changes at
+   960, so these nav rules live in their own query. */
+@media (max-width: 1100px) {
   .links, .actions .hbtn { display: none; }
   .burger { display: flex; }
   .mobile { display: block; position: fixed; inset: 76px 0 0; background: var(--bg); opacity: 0; visibility: hidden; transition: .3s; overflow-y: auto; }
@@ -577,7 +583,9 @@ html.is-loading #root * { animation-play-state: paused !important; }
   .m-group { display: flex; flex-direction: column; padding: 16px 0; border-bottom: 1px solid rgb(var(--fg-rgb) / 0.122); }
   .m-group small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--fg-rgb) / 0.502); margin-bottom: 6px; }
   .m-group a { padding: 8px 0; font-size: 20px; }
+}
 
+@media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-holo { position: absolute; right: -8%; top: 50%; transform: translateY(-50%); opacity: .45; z-index: -1; }
   .holo { width: 60vw; }
