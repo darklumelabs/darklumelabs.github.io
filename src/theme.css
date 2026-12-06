@@ -199,8 +199,18 @@ body { background: var(--bg); color: var(--fg); }
   .site-header.scrolled { background: #050816b8; }
 }
 
-/* 2. Home hero: floating glass badges around the robot */
-.hero-holo { position: relative; }
+/* 2. Home hero: floating glass badges around the robot.
+
+   Desktop only. Below 960px the rule further up sets the robot to
+   `position: absolute` so it sits softly behind the text. This one used to be
+   unconditional, and because a media query adds no specificity, a later rule
+   with the same selector beat it: the robot stayed in normal flow and added
+   about 700px of dead height under the hero on every phone and tablet, with
+   the `right: -18%` meant for absolute positioning shoving it off the right
+   edge instead. The badges have a positioned ancestor either way. */
+@media (min-width: 961px) {
+  .hero-holo { position: relative; }
+}
 .glass-badge { position: absolute; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 11px 15px; border-radius: 16px;
   background: var(--glass-bg); border: 1px solid var(--glass-line); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   box-shadow: 0 20px 40px -20px #000c, inset 0 1px 0 #ffffff1f; color: #fff; font-size: 13px; line-height: 1.3; white-space: nowrap;
