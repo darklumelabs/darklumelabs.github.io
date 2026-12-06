@@ -125,7 +125,15 @@ body { background: var(--bg); color: var(--fg); }
   .hero-text { max-width: none; position: relative; z-index: 2; }
   .hero h1 { max-width: 14ch; }
   .hero .lead { max-width: 60ch; }
-  .hero-holo { position: absolute; right: -18%; bottom: 0; top: auto; width: 75%; opacity: .32; z-index: 0; pointer-events: none; margin: 0; }
+  /* The robot is a faded backdrop here, not a feature image.
+
+     It was 75% of the viewport wide, and .rb-photo-wrap locks it to 832:1248,
+     so the height came out at 1.5x that width: 488x731 inside a 720px hero
+     panel at a 650px viewport. It was clipped at the top, at the bottom and
+     118px off the right edge, which read as a giant cropped robot rather than
+     a backdrop. Capping the width at 330px keeps the height near 495px, so it
+     always sits whole inside the panel. */
+  .hero-holo { position: absolute; right: -6%; bottom: 0; top: auto; width: min(58%, 330px); opacity: .34; z-index: 0; pointer-events: none; margin: 0; }
   .hero-text { text-shadow: 0 2px 14px #050816; }
 }
 @media (max-width: 640px) {

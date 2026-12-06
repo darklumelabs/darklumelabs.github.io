@@ -763,7 +763,11 @@ html.is-loading #root * { animation-play-state: paused !important; }
 @keyframes rb-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .8; } 100% { transform: translate(10px, -240px); opacity: 0; } }
 .rb-floor { position: absolute; z-index: 3; bottom: 4%; width: 76%; height: 50px; border-radius: 50%; background: radial-gradient(ellipse, #2fd8ff59, #4a5cff22 45%, transparent 70%); filter: blur(8px); mix-blend-mode: screen; pointer-events: none; }
 .hero-holo:has(.rb-photo-wrap) { justify-items: end; }
-@media (max-width: 900px) { .rb-orbit-ring, .rb-spark, .rb-logo { display: none; } }
+/* Below 900px the robot is a faded backdrop, so the orbit ring and the rising
+   sparks are noise at that size and come off. The projected logo stays: it is
+   the brand mark the robot is holding up, and hiding it left the raised hand
+   empty, which read as a loading failure rather than a deliberate trim. */
+@media (max-width: 900px) { .rb-orbit-ring, .rb-spark { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .rb-photo-wrap * { animation: none !important; }
   .rb-logo.bgv { animation: none !important; }
