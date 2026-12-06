@@ -1,0 +1,59 @@
+# Builds the site and publishes it to GitHub Pages on every push to Production.
+#
+# Pages serves an organisation site from the repo named <org>.github.io, at the
+# domain root. That root matters: the content files hold ~48 hardcoded absolute
+# paths like '/media/card-tap.mp4' as plain strings, which Vite's `base` option
+# does not rewrite, so serving from a subfolder would 404 every one of them.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [Production]
+  workflow_dispatch:        # lets you trigger a deploy by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:                # never let two deploys race each other
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # SITE_URL switches on sitemap.xml, robots.txt, canonical and the absolute
+      # og:image that WhatsApp and Facebook need for link previews.
+      - run: npm run build
+        env:
+          SITE_URL: https://darklumelabs.github.io
+
+      # Pages has no rewrite rules, so a deep link like /services/ai-solutions/
+      # would 404. Serving index.html as the 404 page hands those URLs to the
+      # client-side router instead.
+      - run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
